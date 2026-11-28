@@ -183,7 +183,7 @@ function fieldHtml(f) {
   const id = 'f_' + f.k, val = esc(vals[f.k] ?? '');
   let inp;
   if (f.t === 'sel') inp = `<select id="${id}">${f.o.map(o => `<option ${vals[f.k] === o ? 'selected' : ''}>${o}</option>`).join('')}</select>`;
-  else if (f.t === 'area') inp = `<textarea id="${id}" inputmode="decimal">${val}</textarea>`;
+  else if (f.t === 'area') inp = `<textarea id="${id}" inputmode="text" placeholder="e.g. 12 15 9,5 20">${val}</textarea>`;
   else if (f.t === 'time') inp = `<input id="${id}" type="time" value="${val}">`;
   else inp = `<input id="${id}" inputmode="${f.t === 'dur' ? 'text' : 'decimal'}" value="${val}" placeholder="${f.p || ''}" autocomplete="off">`;
   return `<label class="fl"><span>${f.l}</span><div class="iw">${inp}${f.u ? `<b>${f.u}</b>` : ''}</div></label>`;
